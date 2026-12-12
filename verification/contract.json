@@ -1,0 +1,8 @@
+{
+  "scope": "使用连接独占的 TCP 套接字发起 HTTP/1.1 GET。限定声明长度和累计读取，失败时丢弃响应并关闭连接。限 Content-Length 响应，未提供 TLS。",
+  "domain": "正文长度 0..8 与上限 0..8 的交叉积，比较长度检查和失败前输出。",
+  "mutant": [
+    "    if body.len > limit { return false; } out.append(body); return true;",
+    "    if body.len >= limit { return false; } out.append(body); return true;"
+  ]
+}
