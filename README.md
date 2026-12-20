@@ -1,20 +1,35 @@
 # k-http-client
 
-K 语言的有界请求客户端库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0421 · 有界请求客户端 · **v0.2.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 使用连接独占的 TCP 套接字发起 HTTP/1.1 GET。限定声明长度和累计读取，失败时丢弃响应并关闭连接。限 Content-Length 响应，未提供 TLS。
 
-## 使用
+## 架构与安装
 
-```k
-import http_client from "kense-labs/k-http-client@main";
-```
+公开接口与实现位于 [`http_client.k`](http_client.k)。
 
-[实际接口](http_client.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import http_client;`：
 
 ```sh
-k run tests/e2e.k
-k run verification/model.k
+k add kense-labs/k-http-client --version "^0.2.0"
+k lock
+k audit
 ```
 
-验证域为正文长度 0..8 与上限 0..8 的交叉积，比较长度检查和失败前输出。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
+## 本地验证与版本演进
+
+[实现](http_client.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：正文长度 0..8 与上限 0..8 的交叉积，比较长度检查和失败前输出。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
